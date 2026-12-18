@@ -29,7 +29,15 @@ jobs:
               missing=1
             fi
           done
-          exit "$missing"
+          if (( missing )); then exit 1; fi
+          if [[ ! "$UNITY_EMAIL" =~ ^[^[:space:]@]+@[^[:space:]@]+$ ]]; then
+            echo "::error::Check UNITY_EMAIL for a missing @ or extra spaces. Use your Unity ID email."
+            exit 1
+          fi
+          if [[ "$UNITY_PASSWORD" == *$'\r'* || "$UNITY_PASSWORD" == *$'\n'* ]]; then
+            echo "::error::UNITY_PASSWORD contains a line break. Paste only the Unity ID password."
+            exit 1
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -54,6 +62,7 @@ jobs:
         with:
           unityVersion: 6000.0.62f1
           targetPlatform: Android
+          androidTargetSdkVersion: AndroidApiLevel35
           versioning: None
           buildMethod: Shahanshah.AndroidBuild.Run
       - name: Deliver Android preview
