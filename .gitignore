@@ -136,3 +136,14 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local credentials and signing files
+.env
+.env.*
+*.jks
+*.keystore
+*.ulf
+*.alf
+!Tests/Rules.csproj
+Tests/bin/
+Tests/obj/
